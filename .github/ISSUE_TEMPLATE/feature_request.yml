@@ -1,0 +1,25 @@
+name: Feature request
+description: Suggest an improvement or a new entity.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like?
+      description: Describe the feature and what you would use it for.
+    validations:
+      required: true
+  - type: dropdown
+    id: device
+    attributes:
+      label: Owlet device
+      options:
+        - Dream Sock
+        - Smart Sock 3
+        - Smart Sock 2
+        - Other or not sure
+  - type: textarea
+    id: owlet_app
+    attributes:
+      label: Is this visible in the Owlet app?
+      description: The integration can only show what the Owlet cloud provides. Mention where you see it in the app, if anywhere.
