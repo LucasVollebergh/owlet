@@ -146,6 +146,18 @@
       },
       "last_updated": {
         "name": "Last reading"
+      },
+      "sleep_session_duration": {
+        "name": "Sleep this session"
+      },
+      "sleep_session_wakeups": {
+        "name": "Wake-ups this session"
+      },
+      "last_sleep_session_duration": {
+        "name": "Sleep last session"
+      },
+      "last_sleep_session_wakeups": {
+        "name": "Wake-ups last session"
       }
     },
     "switch": {

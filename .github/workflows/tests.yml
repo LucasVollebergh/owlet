@@ -4,6 +4,10 @@ on:
   push:
     branches: [main]
   pull_request:
+  schedule:
+    # Monthly run against the latest Home Assistant test harness, to catch
+    # breaking changes from new Home Assistant releases early.
+    - cron: "0 4 1 * *"
   workflow_dispatch:
 
 permissions:
@@ -14,7 +18,7 @@ jobs:
     name: Ruff
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: astral-sh/ruff-action@v3
       - run: ruff format --check .
 
@@ -22,8 +26,8 @@ jobs:
     name: Pytest
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.14"
       - name: Install dependencies

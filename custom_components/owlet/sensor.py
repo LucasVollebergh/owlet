@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import datetime
 
@@ -26,6 +27,7 @@ from . import OwletConfigEntry
 from .const import SLEEP_STATES
 from .coordinator import OwletCoordinator
 from .entity import OwletBaseEntity
+from .sleep import SleepSession, SleepTracker
 
 PARALLEL_UPDATES = 0
 
@@ -122,6 +124,11 @@ async def async_setup_entry(
         if OwletOxygenAverageSensor.entity_description.key in properties:
             sensors.append(OwletOxygenAverageSensor(coordinator))
         sensors.append(OwletLastUpdatedSensor(coordinator))
+        if "sleep_state" in properties:
+            sensors.extend(
+                OwletSleepSessionSensor(coordinator, description)
+                for description in SLEEP_SESSION_SENSORS
+            )
 
     async_add_entities(sensors)
 
@@ -231,3 +238,71 @@ class OwletLastUpdatedSensor(OwletBaseEntity, SensorEntity):
     def native_value(self) -> datetime | None:
         """Return the timestamp of the latest reading."""
         return self.coordinator.last_updated
+
+
+@dataclass(frozen=True, kw_only=True)
+class OwletSleepSessionSensorEntityDescription(SensorEntityDescription):
+    """Describe a sleep session statistic."""
+
+    session_fn: Callable[[SleepTracker], SleepSession | None]
+    value_fn: Callable[[SleepSession], int]
+
+
+SLEEP_SESSION_SENSORS: tuple[OwletSleepSessionSensorEntityDescription, ...] = (
+    OwletSleepSessionSensorEntityDescription(
+        key="sleep_session_duration",
+        translation_key="sleep_session_duration",
+        native_unit_of_measurement=UnitOfTime.MINUTES,
+        device_class=SensorDeviceClass.DURATION,
+        session_fn=lambda tracker: tracker.current,
+        value_fn=lambda session: session.sleep_minutes,
+    ),
+    OwletSleepSessionSensorEntityDescription(
+        key="sleep_session_wakeups",
+        translation_key="sleep_session_wakeups",
+        session_fn=lambda tracker: tracker.current,
+        value_fn=lambda session: session.wakeups,
+    ),
+    OwletSleepSessionSensorEntityDescription(
+        key="last_sleep_session_duration",
+        translation_key="last_sleep_session_duration",
+        native_unit_of_measurement=UnitOfTime.MINUTES,
+        device_class=SensorDeviceClass.DURATION,
+        state_class=SensorStateClass.MEASUREMENT,
+        session_fn=lambda tracker: tracker.last,
+        value_fn=lambda session: session.sleep_minutes,
+    ),
+    OwletSleepSessionSensorEntityDescription(
+        key="last_sleep_session_wakeups",
+        translation_key="last_sleep_session_wakeups",
+        state_class=SensorStateClass.MEASUREMENT,
+        session_fn=lambda tracker: tracker.last,
+        value_fn=lambda session: session.wakeups,
+    ),
+)
+
+
+class OwletSleepSessionSensor(OwletBaseEntity, SensorEntity):
+    """Sleep statistics of the running or the previous sleep session.
+
+    A session runs from putting the sock on until it goes on the charger. The
+    values are estimates from polling and can differ from the Owlet app.
+    """
+
+    entity_description: OwletSleepSessionSensorEntityDescription
+
+    def __init__(
+        self,
+        coordinator: OwletCoordinator,
+        description: OwletSleepSessionSensorEntityDescription,
+    ) -> None:
+        """Initialize the sensor."""
+        super().__init__(coordinator)
+        self.entity_description = description
+        self._attr_unique_id = f"{self.sock.serial}-{description.key}"
+
+    @property
+    def native_value(self) -> int | None:
+        """Return the statistic, unknown when there is no session."""
+        session = self.entity_description.session_fn(self.coordinator.sleep)
+        return None if session is None else self.entity_description.value_fn(session)

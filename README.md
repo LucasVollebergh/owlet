@@ -51,7 +51,7 @@ Per sock:
 
 | Type | Entities |
 | --- | --- |
-| Sensor | Heart rate, O2 saturation, O2 saturation 10 minute average, skin temperature, sleep state, battery percentage, battery remaining, signal strength, last reading, movement and movement bucket (disabled by default) |
+| Sensor | Heart rate, O2 saturation, O2 saturation 10 minute average, skin temperature, sleep state, battery percentage, battery remaining, signal strength, last reading, sleep this session, wake-ups this session, sleep last session, wake-ups last session, movement and movement bucket (disabled by default) |
 | Binary sensor | Charging, awake, sock off, high/low heart rate alert, high/low/critical oxygen alert, low/critical battery alert, lost power alert, sock disconnected alert, data stale |
 | Switch | Base station on |
 
@@ -64,6 +64,15 @@ Users have reported values that stop changing while the Owlet app still shows li
 - **Data stale** (binary sensor) turns on when no new reading arrived within the threshold while the sock is not charging and the base station is on.
 - Vitals become unavailable at the same moment, so a frozen value is never shown as a live one.
 - **Last reading** (sensor) shows when the cloud last received data.
+
+### Sleep sessions
+
+Socks that report a sleep state (Smart Sock 3 and Dream Sock) get four extra sensors:
+
+- **Sleep this session** and **Wake-ups this session**: minutes in light or deep sleep and the number of times the baby went from asleep to awake, since the sock was put on.
+- **Sleep last session** and **Wake-ups last session**: the totals of the previous session. These keep long-term statistics, so you can chart them per night.
+
+A session starts when the sock is on the foot and ends when it goes on the charger. Time while the sock is off the foot, while the data is stale, or across a gap of more than five minutes (for example a restart) is not counted. The running session survives a Home Assistant restart. These are estimates from polling the Owlet cloud and can differ from the numbers in the Owlet app.
 
 ### Repairs
 

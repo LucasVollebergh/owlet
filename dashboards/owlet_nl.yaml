@@ -415,6 +415,34 @@ views:
             grid_options:
               columns: full
 
+          # Schattingen op basis van polling, een sessie loopt tot de sok oplaadt.
+          - type: glance
+            title: Slaapsessies
+            columns: 2
+            entities:
+              - entity: sensor.owlet_sock_serial_number_slaap_deze_sessie
+                name: Slaap nu
+              - entity: sensor.owlet_sock_serial_number_keer_wakker_deze_sessie
+                name: Wakker nu
+              - entity: sensor.owlet_sock_serial_number_slaap_vorige_sessie
+                name: Slaap vorige
+              - entity: sensor.owlet_sock_serial_number_keer_wakker_vorige_sessie
+                name: Wakker vorige
+            grid_options:
+              columns: full
+
+          - type: statistics-graph
+            title: Slaap per nacht
+            period: day
+            days_to_show: 30
+            chart_type: bar
+            stat_types: [max]
+            entities:
+              - entity: sensor.owlet_sock_serial_number_slaap_vorige_sessie
+                name: Slaap
+            grid_options:
+              columns: full
+
       # ========================================================
       # TEMPERATUUR
       # ========================================================

@@ -204,6 +204,21 @@ views:
                 name: Data stale
             grid_options:
               columns: full
+          # Estimates from polling, a session runs until the sock is charged.
+          - type: glance
+            title: Sleep sessions
+            columns: 2
+            entities:
+              - entity: sensor.owlet_sock_serial_number_sleep_this_session
+                name: Asleep now
+              - entity: sensor.owlet_sock_serial_number_wake_ups_this_session
+                name: Wake-ups now
+              - entity: sensor.owlet_sock_serial_number_sleep_last_session
+                name: Asleep last
+              - entity: sensor.owlet_sock_serial_number_wake_ups_last_session
+                name: Wake-ups last
+            grid_options:
+              columns: full
 
       - type: grid
         column_span: 2
@@ -232,6 +247,17 @@ views:
             entities:
               - entity: sensor.owlet_sock_serial_number_o2_saturation
                 name: O2 saturation
+            grid_options:
+              columns: full
+          - type: statistics-graph
+            title: Sleep per night
+            period: day
+            days_to_show: 30
+            chart_type: bar
+            stat_types: [max]
+            entities:
+              - entity: sensor.owlet_sock_serial_number_sleep_last_session
+                name: Sleep
             grid_options:
               columns: full
           - type: statistics-graph

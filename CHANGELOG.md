@@ -1,10 +1,15 @@
 # Changelog
 
 <!--next-version-placeholder-->
-## Unreleased
+## 2026.12.0 (2026-12-13)
 ### Feature
+* Sleep sessions: four sensors with the minutes asleep and the number of wake-ups for the running and the previous session (from putting the sock on until it goes on the charger), kept across restarts. Both dashboards show them, including a "sleep per night" chart.
+* Issue templates for bug reports and feature requests, and a brand icon for the integration.
 * Dutch dashboard in `dashboards/owlet_nl.yaml`: a live view with trend graphs on the heart rate, O2 and skin temperature tiles, sock status and active Owlet alerts, and a trends view with the last 12 hours, sleep, daily statistics and battery.
 * Screenshots of the dashboard and step-by-step installation instructions in the README.
+### Changed
+* CI uses the current GitHub Actions (Node 24), Dependabot keeps them up to date, and the tests also run monthly against the latest Home Assistant.
+* The public client keys of the Owlet app in the API client are excluded from GitHub secret scanning and documented in the code.
 
 ## 2026.9.1 (2026-09-24)
 ### Feature

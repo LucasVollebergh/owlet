@@ -1,0 +1,73 @@
+name: Bug report
+description: Something does not work as expected.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. This integration is not a medical device and depends on the private Owlet cloud, so some problems come from Owlet itself.
+        Please attach the diagnostics file: it contains no tokens, email, serial numbers, MAC addresses or baby details.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+      description: What did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: input
+    id: integration_version
+    attributes:
+      label: Integration version
+      description: Shown in HACS, for example 2026.9.1.
+    validations:
+      required: true
+  - type: input
+    id: ha_version
+    attributes:
+      label: Home Assistant version
+      description: Settings > About, for example 2026.12.1.
+    validations:
+      required: true
+  - type: dropdown
+    id: installation
+    attributes:
+      label: Installation type
+      options:
+        - Home Assistant OS
+        - Container
+        - Supervised
+        - Core
+    validations:
+      required: true
+  - type: dropdown
+    id: device
+    attributes:
+      label: Owlet device
+      options:
+        - Dream Sock
+        - Smart Sock 3
+        - Smart Sock 2
+        - Other or not sure
+    validations:
+      required: true
+  - type: dropdown
+    id: region
+    attributes:
+      label: Owlet account region
+      options:
+        - Europe
+        - World
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostics
+      description: Device page of the sock > three dots > Download diagnostics, then drag the file here.
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: |
+        Relevant lines from Settings > System > Logs. For more detail, enable debug logging for `custom_components.owlet` first.
+      render: text

@@ -28,6 +28,7 @@ from .const import (
 )
 from .owletapi.exceptions import OwletConnectionError, OwletError
 from .owletapi.sock import Sock
+from .sleep import SleepTracker
 
 if TYPE_CHECKING:
     from . import OwletConfigEntry
@@ -53,6 +54,11 @@ class OwletCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             update_interval=timedelta(seconds=interval),
         )
         self.sock = sock
+        self.sleep = SleepTracker(hass, sock.serial)
+
+    async def _async_setup(self) -> None:
+        """Restore the sleep statistics before the first refresh."""
+        await self.sleep.async_load()
 
     async def _async_update_data(self) -> dict[str, Any]:
         """Fetch the latest properties from the Owlet cloud."""
@@ -71,6 +77,12 @@ class OwletCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             )
 
         self._async_update_stale_issue()
+        if "sleep_state" in self.sock.properties:
+            self.sleep.update(
+                self.sock.properties,
+                reading_time=self.last_updated,
+                stale=self.is_stale,
+            )
         return self.sock.properties
 
     @property

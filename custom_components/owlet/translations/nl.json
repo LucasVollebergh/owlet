@@ -146,6 +146,18 @@
       },
       "last_updated": {
         "name": "Laatste meting"
+      },
+      "sleep_session_duration": {
+        "name": "Slaap deze sessie"
+      },
+      "sleep_session_wakeups": {
+        "name": "Keer wakker deze sessie"
+      },
+      "last_sleep_session_duration": {
+        "name": "Slaap vorige sessie"
+      },
+      "last_sleep_session_wakeups": {
+        "name": "Keer wakker vorige sessie"
       }
     },
     "switch": {
