@@ -146,6 +146,18 @@
       },
       "last_updated": {
         "name": "Dernière mesure"
+      },
+      "sleep_session_duration": {
+        "name": "Sommeil de la session"
+      },
+      "sleep_session_wakeups": {
+        "name": "Réveils de la session"
+      },
+      "last_sleep_session_duration": {
+        "name": "Sommeil de la dernière session"
+      },
+      "last_sleep_session_wakeups": {
+        "name": "Réveils de la dernière session"
       }
     },
     "switch": {

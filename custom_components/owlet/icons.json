@@ -29,6 +29,18 @@
       },
       "last_updated": {
         "default": "mdi:clock-check-outline"
+      },
+      "sleep_session_duration": {
+        "default": "mdi:sleep"
+      },
+      "sleep_session_wakeups": {
+        "default": "mdi:alarm"
+      },
+      "last_sleep_session_duration": {
+        "default": "mdi:sleep"
+      },
+      "last_sleep_session_wakeups": {
+        "default": "mdi:alarm"
       }
     },
     "switch": {
