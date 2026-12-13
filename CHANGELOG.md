@@ -1,7 +1,7 @@
 # Changelog
 
 <!--next-version-placeholder-->
-## Unreleased
+## 2026.12.0 (2026-12-13)
 ### Feature
 * Sleep sessions: four sensors with the minutes asleep and the number of wake-ups for the running and the previous session (from putting the sock on until it goes on the charger), kept across restarts. Both dashboards show them, including a "sleep per night" chart.
 * Issue templates for bug reports and feature requests, and a brand icon for the integration.
